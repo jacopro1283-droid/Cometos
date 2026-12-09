@@ -23,7 +23,10 @@ jobs:
       - name: Build
         working-directory: cometos
         run: gradle :app:testDebugUnitTest :app:assembleDebug --no-daemon
+      - name: Find APK
+        run: find . -name "*.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: CometOS-debug-apk
-          path: cometos/app/build/outputs/apk/debug/app-debug.apk￼Enter
+          path: "**/*.apk"
+          if-no-files-found: error￼￼Enter
